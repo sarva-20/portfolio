@@ -21,14 +21,13 @@
   <!-- NEW YEAR 2027 (temporary) START -->
   <div class="new-year-greeting" id="new-year-greeting" data-start="{{ config.extra.new_year_start }}" data-end="{{ config.extra.new_year_end }}" hidden>
     <span>happy new year, 2027</span>
-    <button class="new-year-dismiss" type="button" aria-label="dismiss new year greeting">×</button>
   </div>
   <script>
   (() => {
     const greeting = document.getElementById('new-year-greeting');
     const preview = new URLSearchParams(window.location.search).get('newyear') === 'preview';
     const active = preview || (Date.now() >= Date.parse(greeting.dataset.start) && Date.now() < Date.parse(greeting.dataset.end));
-    if (active && (preview || sessionStorage.getItem('ny2027-dismissed') === null)) greeting.hidden = false;
+    if (active) greeting.hidden = false;
   })();
   </script>
   <!-- NEW YEAR 2027 (temporary) END -->
@@ -134,7 +133,6 @@
 (() => {
   const greeting = document.getElementById('new-year-greeting');
   if (!greeting || greeting.hidden) return;
-  const button = greeting.querySelector('.new-year-dismiss');
   let canvas = null;
   let context = null;
   let frame = 0;
@@ -173,11 +171,6 @@
     }
   };
 
-  button.addEventListener('click', () => {
-    greeting.hidden = true;
-    sessionStorage.setItem('ny2027-dismissed', '1');
-    stop(true);
-  });
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('ny2027-fireworks-started') || sessionStorage.getItem('ny2027-fireworks-done')) return;
 
   const colors = ['--accent', '--text', '--muted'].map((name) =>
